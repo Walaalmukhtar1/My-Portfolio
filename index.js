@@ -6,4 +6,5 @@ document.addEventListener("mousemove", (event) => {
     
     cursor.style.left = `${event.clientX - width / 2}px`
     cursor.style.top = `${event.clientY - height / 2}px`
-})
+})*/
+

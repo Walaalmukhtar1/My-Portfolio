@@ -10,18 +10,18 @@
 body {
     height: 100vh;  
     background: url('noisy.png') repeat;
-    background-color: #081B28;
+    background-color: #01121d;
     background-size: auto, cover;
     background-repeat: repeat, no-repeat;
-  background-image: linear-gradient(
+  /*background-image: linear-gradient(
     45deg,
-    hsl(204deg 67% 9%) 0%,
+    hsl(204, 65%, 9%) 0%,
     hsl(199deg 81% 10%) 20%,
     hsl(194deg 96% 10%) 40%,
     hsl(190deg 100% 11%) 60%,
     hsl(186deg 100% 11%) 80%,
     hsl(181deg 100% 11%) 100%
-  );
+  );*/
 }
 
 header {
@@ -261,15 +261,53 @@ nav a:hover {
 }
 
 .light-source{
-    position: absolute;
-    width: 1276px;
-    height: 720px;
-    left: calc(50% - 1276px/2 - 288px);
-    top: 26px;
-    background: url(black-background-with-smoke-spotlight.jpg);
-    mix-blend-mode: color-dodge;
+  position: absolute;
+  width: 1276px;
+  height: 720px;
+  left: calc(50% - 1276px/2 - 288px);
+  top: 26px;
+  background: url(black-background-with-smoke-spotlight.jpg);
+  mix-blend-mode: color-dodge;
+  opacity: 0.4;
+}
+
+
+.stack{
+  display: flex;
+  overflow: hidden;
+  gap: 1rem;
+  position: relative;
+  user-select: none;
+}
+
+.stack-group {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-around;
+  min-width: 100%;
+  gap: 1rem;
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - 1rem));
+  }
+}
+
+.scroll {
+  animation: scroll 10s linear infinite;
+}
+.stack-group img {
+  margin-top: 5rem;
+    max-width: 80px;
+    max-height: 80px;
     opacity: 0.4;
 }
+
+
 
 .marquee {
     margin-top: 6rem;
@@ -483,13 +521,71 @@ nav a:hover {
     margin-bottom: 5rem;
 }
 
-.visit {
-    transition: transform 0.3s ease; 
-    display: inline-block; 
+.card1 {
+    background-image: 
+    url('noisy.png'), 
+    linear-gradient(170deg, rgb(54, 83, 76) 0%, rgb(73, 97, 69) 100%);
+    background-repeat: repeat, no-repeat; 
+    background-size: auto, cover;
+    top: 90px;
+    z-index: 1;
+
 }
 
-.visit:hover {
-    transform: translateY(-5px);
+.card2 {
+    background-image: 
+    url('noisy.png'), 
+    linear-gradient(170deg, rgb(32, 49, 45) 0%, rgb(73, 97, 69) 100%);
+    background-repeat: repeat, no-repeat; 
+    background-size: auto, cover;
+    top: 120px;
+    z-index: 2;
+   
+}
+.card3 {
+    background-image: 
+    url('noisy.png'), 
+    linear-gradient(170deg, rgb(44, 66, 61) 0%, rgb(37, 49, 35) 100%);
+    background-repeat: repeat, no-repeat; 
+    background-size: auto, cover;
+    top: 150px;  
+    z-index: 3;
+
+}
+.card4 {
+    background-image: 
+    url('noisy.png'), 
+    linear-gradient(170deg, rgb(31, 48, 44) 0%, rgb(38, 51, 35) 100%);
+    background-repeat: repeat, no-repeat; 
+    background-size: auto, cover;
+    top: 180px; 
+    z-index: 4;
+  
+}
+
+.card img {
+  max-height: 400px;
+  max-width: 400px;
+  margin-right: -2rem;
+}
+.text-content {
+  margin-left: 2rem;
+}
+
+.card {
+  max-width: 60rem;
+  position: sticky;
+  color: white;
+  border-radius: 25px;
+  margin-bottom: 100px;
+  box-shadow: 
+  0 20px 40px rgba(0,0,0,0.25),
+  0 10px 20px rgba(0,0,0,0.15);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
 }
 
 .cards-container {
@@ -497,68 +593,54 @@ nav a:hover {
   max-width: 50rem;
   margin: 0 auto;
 }
-
-.card {
-  position: sticky;
-  top: 0;
-  color: white;
-  padding: 5rem 10rem;
-  height: 20rem;
-
-  background-image: 
-    url('noisy2.png'), 
-    linear-gradient(170deg, rgba(78, 120, 110, 1) 0%, rgb(146, 194, 138) 100%);
-    background-repeat: repeat, no-repeat; 
-    background-size: auto, cover;   
-    border-radius: 10px;
-    margin-bottom: 20px;
-    z-index: 1;
-}
-
-
-
-.card .content-container {
-  display: flex;
-  justify-content: space-between;
-  gap: 2rem;
-}
-
-
-.card .content-container .text-content {
-  flex: 1;
-}
 .name {
   margin: 0 0 10px;
   color: white;
-  font-size: 2rem;
+  font-size: 2.5rem;
 }
 
 hr {
   border: none;
-  height: 2px;
+  height: 1px;
+  opacity: 0.2;
   background-color: white;
   width: 100%;
   margin: 0 0 1rem 0;
 }
 
 .info {
-  font-size: 1rem;
+  font-size: 1.2rem;
   line-height: 1.5;
-  color: white;
+  color: rgba(255, 255, 255, 0.733);
+  font-family: "Roboto", sans-serif;
+  margin-bottom: 3rem;
+}
+
+.content-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .visit {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: white;
-  text-decoration: none;
-  margin-top: 1rem;
+  background-color: white;
+  padding: 1rem 1rem;
+  width: 200px;
+  border-radius: 10px;
+  white-space: nowrap;
+  font-family: "Roboto", sans-serif;
+  color: #01121d;
+  transition: 0.5s;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-weight:600;
+  transition:.3s;
 }
 
-.card-img {
-  width: 300px;
-  border-radius: 10px;
-  flex-shrink: 0;           
+.visit:hover {
+    text-decoration: none;
+    box-shadow: 0 4px 10px -5px rgba(255, 255, 255, 0.767);
 }
 
