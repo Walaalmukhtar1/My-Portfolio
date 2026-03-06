@@ -1,0 +1,564 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    scroll-behavior: smooth;
+    
+}
+
+body {
+    height: 100vh;  
+    background: url('noisy.png') repeat;
+    background-color: #081B28;
+    background-size: auto, cover;
+    background-repeat: repeat, no-repeat;
+  background-image: linear-gradient(
+    45deg,
+    hsl(204deg 67% 9%) 0%,
+    hsl(199deg 81% 10%) 20%,
+    hsl(194deg 96% 10%) 40%,
+    hsl(190deg 100% 11%) 60%,
+    hsl(186deg 100% 11%) 80%,
+    hsl(181deg 100% 11%) 100%
+  );
+}
+
+header {
+    position: relative;
+}
+
+.blob-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden; 
+  z-index: -1;     
+}
+
+.blob {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: rgba(2, 192, 113, 0.15); 
+  filter: blur(100px);
+  border-radius: 50%;
+  animation: move 10s infinite alternate ease-in-out;
+}
+
+.blob:nth-child(2) {
+  background: rgba(5, 78, 187, 0.1);
+  animation-duration: 15s;
+  animation-delay: -2s;
+  right: 10%;
+  bottom: 10%;
+}
+
+@keyframes move {
+  from { transform: translate(-10%, -10%); }
+  to { transform: translate(20%, 20%); }
+}
+
+header img {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  z-index: -1; 
+  pointer-events: none;
+}
+
+.hero-section {
+  position: relative;
+}
+
+.spotlight {
+  position: absolute;
+  top: -260px; 
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -1;
+  opacity: 0.7;
+}
+.navbar {
+    display: flex;
+    justify-content: center;
+    width: fit-content;     
+    margin: 2rem auto;     
+    padding: 1rem 2rem;     
+    background-color: #00000085;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.349);
+   
+    position: relative;
+    z-index: 2;
+}
+
+nav {
+    padding: 1.5rem 9%;
+    
+}
+
+nav a {
+    margin: 20px;
+    color: rgb(255, 255, 255);
+    font-size: .9rem;
+    font-family: "Roboto", sans-serif;
+    transition: color 0.5s ease;
+}
+
+nav a:hover {
+    color: #b8ffcc; 
+}
+
+.hero-section {
+
+    flex: 1;
+    display: flex;
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+}
+
+.hero-container {
+    display: flex;
+    justify-content:center ;
+    align-items: center;
+    flex-direction: column;
+    text-align: center; 
+    max-width: 800px;
+}
+
+.status {
+    background-color: #01240b ;
+    padding: .6rem 1.5rem;
+    border-radius: 10px;
+    display: flex;
+    justify-content:center ;
+    align-items: center;
+    flex-direction: row;
+    margin: 2.5rem;
+    box-shadow: 0 0 10px rgba(194, 255, 165, 0.1);
+
+}
+.circle {
+    background-color: #6ABE5E;
+    width: 12px; 
+    height: 12px; 
+    border-radius: 50%; 
+    position: relative; 
+
+}
+
+@keyframes pulse-animation {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(3); 
+        opacity: 0;          
+    }
+}
+
+.circle::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #6ABE5E; 
+    border-radius: 50%;
+    animation: pulse-animation 2s infinite;
+}
+
+.status-text {
+    color: #e6e9e7;
+    font-family: "Roboto", sans-serif;
+    margin-left: 1rem;
+    letter-spacing: .1px;
+}
+
+.hero-main-text {
+    font-size: 4rem;
+    color: white;
+    /*font-family: "Playfair Display", serif;*/
+    font-family: "Betania Patmos", cursive;
+    margin-bottom: 2rem;
+}
+
+.hero-text {
+    color: #879194;
+    font-family: "Roboto", sans-serif;
+    margin-bottom: 2rem;
+
+}
+
+.buttons {
+    display: flex;
+    justify-content: center; 
+    gap: 15px; 
+
+}
+
+.buttons button {
+    flex: 1;
+    border-radius: 10px;
+    font-family: "Roboto", sans-serif;
+    font-size: 1rem;
+    transition: all 0.4s ease-out; 
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.contact {
+    color: #222F36;
+    font-weight: bold;
+    padding: .9rem 3.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.349);
+}
+
+.linkedin {
+    padding: .8rem 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: white;
+    transition: 0.5s;
+    font-family: "Roboto", sans-serif;
+    border-radius: 10px;
+}
+
+
+
+
+.linkedin:hover {
+    background-position: right center;
+    color: #fff;
+    text-decoration: none;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px -5px rgba(255, 255, 255, 0.637);
+}
+
+.cv-btn {
+    background-color: #081B28;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-family: "Roboto", sans-serif;
+    display: inline-block;
+    border: 1px solid rgba(255, 255, 255, 0.185);
+    transition: 0.5s;
+
+}
+
+.buttons .contact:hover, .cv-btn:hover {
+    box-shadow: 0 4px 10px -5px rgba(255, 255, 255, 0.637);
+
+    transform: translateY(-3px); 
+}
+
+.light-source{
+    position: absolute;
+    width: 1276px;
+    height: 720px;
+    left: calc(50% - 1276px/2 - 288px);
+    top: 26px;
+    background: url(black-background-with-smoke-spotlight.jpg);
+    mix-blend-mode: color-dodge;
+    opacity: 0.4;
+}
+
+.marquee {
+    margin-top: 6rem;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 14px 0;
+    background: linear-gradient(
+        266deg,
+        rgba(34,193,195,1) 0%,
+        rgba(231,255,176,1) 100%
+    );
+}
+
+.marquee::before, .marquee::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 120px;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none; 
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: scroll 25s linear infinite;
+}
+
+.marquee::before { 
+    left: 0; background: linear-gradient(to right, rgba(231,255,176,1), transparent );
+ }
+
+.marquee::after { 
+    right: 0; background: linear-gradient(to left, rgba(34,193,195,1), transparent );}
+
+.group {
+  display: flex;
+}
+
+.group span {
+  white-space: nowrap;
+  font-size: 1.5rem;
+  font-family: "Roboto", sans-serif;
+  font-weight: bold;
+  padding: 0 18px; 
+}
+
+.group span::after {
+  content: " ✦ ";
+  margin-left: 18px;
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.about-section {
+  width: 100%;
+  padding: 6rem 10%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;             
+  max-width: 1000px;        
+  width: 100%;                
+  margin: 0 auto;
+  flex-wrap: wrap;  
+}
+
+.about-texts {
+  flex: 1;
+  min-width: 300px;
+  color: white;
+}
+
+.about-me {
+  font-family: "Roboto", sans-serif;
+  letter-spacing: 4px;
+  font-size: 1rem;
+  background: linear-gradient(to right, rgba(231,255,176,1), rgba(34,193,195,1));
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  margin-bottom: 1rem;
+}
+
+.about-title {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.about-text {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #879194;
+    margin-bottom: 2rem;
+    width: 75%;
+    font-family: "Roboto", sans-serif;
+
+}
+
+.cv-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  font-family: "Roboto", sans-serif;
+  font-weight: bold;
+  border-radius: 10px;
+  text-decoration: none;
+  color: white;
+  background-color: #22C1C3;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  
+}
+
+.cv-btn:hover
+ {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px -1px rgba(34, 193, 195, 0.5);
+  color: #fff; 
+  text-decoration: none;
+}
+
+
+.about-image {
+  position: relative;
+  width: 400px;
+  overflow: hidden; 
+  min-width: 250px;
+  max-width: 350px;
+}
+
+.about-image img {
+  width: 100%;
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.name-box {
+  background-color: rgba(34,193,195,0.8);
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  text-align: center;
+  margin-bottom: -12rem;
+  margin-left: 10rem;
+  white-space: nowrap;
+}
+
+
+.ri-cursor-fill  {
+    color: rgba(34,193,195,0.8);
+    font-size: 1.5rem;  
+}
+
+.cursor {
+    width: 2em;
+    height: 2em;
+    position: absolute;
+    z-index: 1000;
+}
+
+.titles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+}
+
+.p-title {
+    font-family: "Roboto", sans-serif;
+    letter-spacing: 4px;
+    font-size: 1rem;
+    background: linear-gradient(to right, rgba(231,255,176,1), rgba(34,193,195,1));
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    margin-bottom: 1rem;
+}
+
+.h-title {
+    font-size: 3rem;
+    color: white;
+    margin-bottom: 5rem;
+}
+
+.visit {
+    transition: transform 0.3s ease; 
+    display: inline-block; 
+}
+
+.visit:hover {
+    transform: translateY(-5px);
+}
+
+.cards-container {
+  width: 100%;
+  max-width: 50rem;
+  margin: 0 auto;
+}
+
+.card {
+  position: sticky;
+  top: 0;
+  color: white;
+  padding: 5rem 10rem;
+  height: 20rem;
+
+  background-image: 
+    url('noisy2.png'), 
+    linear-gradient(170deg, rgba(78, 120, 110, 1) 0%, rgb(146, 194, 138) 100%);
+    background-repeat: repeat, no-repeat; 
+    background-size: auto, cover;   
+    border-radius: 10px;
+    margin-bottom: 20px;
+    z-index: 1;
+}
+
+
+
+.card .content-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+
+.card .content-container .text-content {
+  flex: 1;
+}
+.name {
+  margin: 0 0 10px;
+  color: white;
+  font-size: 2rem;
+}
+
+hr {
+  border: none;
+  height: 2px;
+  background-color: white;
+  width: 100%;
+  margin: 0 0 1rem 0;
+}
+
+.info {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: white;
+}
+
+.visit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: white;
+  text-decoration: none;
+  margin-top: 1rem;
+}
+
+.card-img {
+  width: 300px;
+  border-radius: 10px;
+  flex-shrink: 0;           
+}
+
