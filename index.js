@@ -147,3 +147,26 @@ window.addEventListener("scroll", function(){
   }
 
 });
+
+const menuIcon = document.getElementById('menu-icon');
+const navLinks = document.getElementById('nav-links');
+
+// عند الضغط على الأيقونة يضيف أو يحذف كلاس active
+menuIcon.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    
+    // اختياري: تغيير شكل الأيقونة من منيو إلى X عند الفتح
+    const icon = menuIcon.querySelector('i');
+    icon.classList.toggle('ri-menu-3-line');
+    icon.classList.toggle('ri-close-line');
+});
+
+// إغلاق المنيو تلقائياً عند الضغط على أي رابط (لتحسين تجربة المستخدم)
+document.querySelectorAll('.nav a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        const icon = menuIcon.querySelector('i');
+        icon.classList.add('ri-menu-3-line');
+        icon.classList.remove('ri-close-line');
+    });
+});

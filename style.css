@@ -18,6 +18,7 @@
   --load-color: #395886;
   --blob-color: rgba(126, 201, 252, 0.15);
   --navbar-color: #395886;
+  --menu-color:#395886;
   --navbar-scrolled: rgba(126, 201, 252, 0.15);
   --navbar-hover: #395886;
   --cursor-gradient: radial-gradient(circle, rgba(142, 245, 252, 0.233), transparent 60%);
@@ -40,6 +41,7 @@
   --load-color: #00f0ff;
   --blob-color: rgba(2, 192, 113, 0.15);
   --navbar-color: #546d6d60;
+  --menu-color:#546d6d;
   --navbar-scrolled: rgba(2, 192, 113, 0.048);
   --navbar-hover: #546d6d60;
   --cursor-gradient: radial-gradient(circle, rgba(255,255,255,0.15), transparent 60%);
@@ -575,7 +577,6 @@ nav a:hover {
   white-space: nowrap;
   font-family: "Playfair Display", serif;
   letter-spacing: 1px;
-
 }
 
 
@@ -787,3 +788,292 @@ hr {
   box-shadow: 0 4px 10px -5px rgba(255, 255, 255, 0.637);
 }
 
+/* --- Media Queries --- */
+@media screen and (min-width: 933px) {
+    .menu-icon {
+        display: none;
+    }
+}
+@media screen and (max-width: 1024px) {
+    .hero-main-text {
+        font-size: 3.5rem;
+    }
+    
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 0 5%;
+    }
+
+    .about-text {
+        width: 100%;
+    }
+
+    .about-image {
+        margin-top: 2rem;
+    }
+
+    .card img {
+        max-width: 300px;
+        margin-right: 0;
+    }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+
+  .navbar {
+    min-width: 60%;
+  }
+    .hero-main-text {
+        font-size: 3.2rem;
+        line-height: 1.2;
+    }
+
+    .hero-container {
+        max-width: 90%;
+    }
+
+    .about-container {
+        gap: 3rem;
+        padding: 0 2rem;
+    }
+
+    .about-title {
+        font-size: 2.8rem;
+    }
+
+    .about-text {
+        font-size: 1.2rem;
+        width: 100%;
+    }
+
+    .cards-container {
+        max-width: 90%;
+    }
+
+    .content-container {
+        padding: 2.5rem;
+    }
+
+    .card img {
+        max-width: 350px;
+    }
+
+    .name {
+        font-size: 2rem;
+    }
+
+    .name-box {
+        margin-left: 5rem;
+        margin-bottom: -10rem;
+    }
+  
+    input, textarea {
+      max-width: 60%;
+    }
+}
+
+@media screen and (max-width: 932px) {
+  .navbar {
+        justify-content: space-between;
+        width: 90%;
+        padding: 0.8rem 1.5rem;
+        background-color: var(--navbar-color);
+    }
+    .menu-icon {
+        display: block;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--text-color);
+        order: 1; /* لجعلها على اليسار أو اليمين حسب الرغبة */
+    }
+    .theme-btn {
+        order: 3;
+    }
+
+    /* تحويل القائمة إلى منيو منسدل */
+    .nav {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 80px; 
+        left: 50%;
+        transform: translateX(-50%) translateY(-20px);
+        background-color: var(--menu-color);
+        width: 100%;
+        padding: 1.5rem 0;
+        gap: 15px;
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.3s ease-in-out;
+        z-index: 999;
+    }
+
+    /* الكلاس الذي سيضيفه الـ JS عند الضغط */
+    .nav.active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    .nav a {
+        margin: 0;
+        font-size: 1.1rem;
+        text-align: center;
+        width: 100%;
+    }
+  .hero-container {
+        width: 100%;
+        padding: 0 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center; 
+    }
+    .hero-main-text {
+        font-size: 2.4rem;
+    }
+
+    .hero-text {
+      max-width: 80%;
+      font-size: .9rem;
+    }
+    
+    .buttons {
+        flex-direction: column;
+        width: 300px;
+        padding: 0 20px;
+    }
+
+    .contact, .linkedin {
+        width: 100%;
+        text-align: center;
+        font-size: .9rem;
+    }
+
+    .about-title, .h-title {
+        font-size: 2.5rem;
+    }
+
+    .content-container {
+        flex-direction: column-reverse;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .stack img {
+      max-width: 50px;
+      max-height: 50px;
+    }
+
+    .about-section {
+        padding: 4rem 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .about-container {
+        flex-direction: column;
+        align-items: center; 
+        text-align: center;
+        width: 100%;
+        max-width: 100%;
+        gap: 2rem;
+        margin: 0 auto;
+    }
+
+    .about-texts {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .about-text {
+        width: 100%; 
+        font-size: 1.1rem;
+        margin: 0 auto 2rem auto;
+    }
+
+
+    .about-image {
+        margin: 0 auto;
+        max-width: 280px;
+    }
+    .name-box {
+        margin-left: 0; 
+        margin-bottom: 0;
+        
+        position: relative;
+        bottom: -10px;
+        font-size: 0.9rem;
+        padding: 6px 10px;
+    }
+
+    .overlay {
+        justify-content: flex-end; 
+        padding-bottom: 20px;
+    }
+    .card {
+      width: 80%;
+      margin: 0 auto;
+      top: 20px;
+      margin-top: 20px;
+    }
+
+    .card img {
+        max-width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .text-content {
+        margin-left: 0;
+    }
+
+    .name {
+        font-size: 1.8rem;
+    }
+
+    .info {
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .visit {
+        margin: 0 auto;
+    }
+
+    #contact-form input,
+    #contact-form textarea {
+        width: 90vw; 
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+  .status-text {
+    font-size: .9rem;
+    white-space: nowrap;
+  }
+
+  .status {
+    max-width: 75%;
+  }
+    .hero-main-text {
+        font-size: 2rem;
+    }
+
+    .about-title, .h-title {
+        font-size: 2rem;
+    }
+    
+    .card {
+      position: relative;
+        top: 0 !important;
+        margin-bottom: 30px;
+    }
+
+}
