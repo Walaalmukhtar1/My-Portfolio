@@ -21,32 +21,43 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Betania+Patmos&display=swap" rel="stylesheet">
 </head>
-<body> 
-      <img src="cursor.png" class="cursor"/> 
-      
-      <header>
+<body>
+
+  <div id="loader">
+    <div class="terminal">
+        <p id="typing"></p>
+    </div>
+</div>
+
+  <button id="topBtn">↑</button>
+
+<div class="cursor-glow"></div>      
+  <header>
   
   <nav class="navbar">
           <div class="nav">
                 <a href="index.html">Home</a> 
                 <a href="#about-section">About</a>
-                <a href="">Stack</a> 
-                <a href="">Projects</a>                            
-          </div>
+                <a href="">Projects</a> 
+                <a href="https://github.com/Walaalmukhtar1">Github</a>
+                <button id="theme-toggle" class="theme-btn">
+                    <i class="ri-moon-clear-fill" id="theme-icon"></i>
+                </button>          
+              </div>
       </nav>
   </header>
 
   <section class="hero-section">
-        <img src="spotlight.png" class="spotlight">
+
       <div class="hero-container">
           <div class="status">
               <div class="circle"></div>
               <p class="status-text"> Available for opportunities</p>
           </div>
           <div class="blob-container">
-          <div class="blob"></div>
-          <div class="blob"></div>
-  </div>
+            <div class="blob"></div>
+            <div class="blob"></div>
+          </div>
           <h1 class="hero-main-text">
               Welcome to my digital humble abode
           </h1>
@@ -57,8 +68,8 @@
 
       <div class="buttons">
           <button class="contact">Let's talk!</button>
-          <a href="linkedin.com/in/wala-almukhtar-57a170219" class="linkedin">
-          Linkedin Profile
+          <a href="https://www.linkedin.com/in/wala-almukhtar-57a170219" class="linkedin">
+            Linkedin Profile
           </a>    
   </div>
   </section>
@@ -106,7 +117,7 @@
     </div>
     </div>
 
-  <section id="about-section" class="about-section">
+  <section id="about-section" class="about-section reveal">
     <div class="about-container">
 
       <div class="about-texts">
@@ -136,7 +147,7 @@
     </div>
   </section>
 
-  <section class="work">
+  <section class="work reveal">
       <div class="titles">
           <p class="p-title">
               PROJECT SHOWCASE 
@@ -207,6 +218,27 @@
       </div>
 
   </section>
+
+
+
+
+<form id="contact-form">
+    <div class="titles">
+    <p class="p-title">
+      GET IN TOUCH
+    </p>
+
+    <h1 class="h-title">
+      Contact Me
+    </h1>
+  </div>
+  <input type="text" name="user_name" placeholder="Your Name" required>
+  <input type="email" name="user_email" placeholder="Your Email" required>
+  <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+  <button id="submit" type="submit">Send Message</button>
+  </form>
+</footer>
+
     <div class="marquee">
     <div class="marquee-track">
 
@@ -244,6 +276,8 @@
 
     </div>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="script.js"></script>
   <script src="index.js"></script>
 </body>
 </html>
