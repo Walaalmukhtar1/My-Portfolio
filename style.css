@@ -15,6 +15,7 @@
   --accent-hover: #4b5630;
   --on-accent: #fbf7f1;
   --clay: #a3582f;            /* small highlights */
+  --sage: #6d7f6a;
   --ring: rgba(93, 106, 59, 0.32);
   --nav-bg: rgba(251, 247, 241, 0.72);
   --photo-bg: #fbf7f1;
@@ -24,8 +25,7 @@
   --glow: rgba(205, 150, 95, 0.22);
   --stack-filter: brightness(0);
   --stack-opacity: 0.5;
-  --grain-opacity: 0.09;
-  --grain-blend: multiply;
+  --grain-opacity: 0.06;
   --shadow-sm: 0 1px 2px rgba(64, 44, 26, 0.06), 0 4px 12px -6px rgba(64, 44, 26, 0.14);
   --shadow-lg: 0 2px 4px rgba(64, 44, 26, 0.05), 0 24px 48px -20px rgba(64, 44, 26, 0.32);
 
@@ -38,8 +38,9 @@
   --on-card: #fbf4ea;
 
   /* type and layout */
-  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Clash Display", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Satoshi", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-banner: "Playfair Display", Georgia, "Times New Roman", serif;   /* footer banner only */
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --radius: 1.5rem;
   --nav-h: 4.5rem;
@@ -57,6 +58,7 @@
   --accent-hover: #ccd6a4;
   --on-accent: #1a1712;
   --clay: #e3a47e;
+  --sage: #a3b59c;
   --ring: rgba(184, 195, 140, 0.35);
   --nav-bg: rgba(30, 26, 21, 0.72);
   --photo-bg: #f3ebdf;
@@ -66,8 +68,7 @@
   --glow: rgba(227, 164, 126, 0.10);
   --stack-filter: brightness(0) invert(1);
   --stack-opacity: 0.5;
-  --grain-opacity: 0.06;
-  --grain-blend: screen;
+  --grain-opacity: 0.04;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px -6px rgba(0, 0, 0, 0.5);
   --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.3), 0 24px 48px -20px rgba(0, 0, 0, 0.7);
 
@@ -106,7 +107,8 @@ body {
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* paper grain over the whole page */
+/* paper grain over the whole page: a small image on its own layer, so the
+   browser draws it once instead of on every scroll frame */
 body::after {
   content: "";
   position: fixed;
@@ -114,8 +116,9 @@ body::after {
   z-index: 9998;
   pointer-events: none;
   opacity: var(--grain-opacity);
-  mix-blend-mode: var(--grain-blend);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background: url("img/grain.png") repeat;
+  background-size: 128px;
+  transform: translateZ(0);
 }
 
 img {
@@ -191,17 +194,20 @@ html {
   pointer-events: none;
 }
 
+/* soft colour clouds: drawn as gradients, not blurred, because a large blur
+   redrawn every frame is what made laptops slow */
 .blob {
   position: absolute;
-  width: clamp(260px, 42vw, 560px);
+  width: clamp(420px, 64vw, 860px);
   aspect-ratio: 1;
   border-radius: 50%;
-  filter: blur(90px);
+  background: radial-gradient(circle closest-side, var(--c) 0%, var(--c) 30%, transparent 100%);
   animation: drift 18s ease-in-out infinite alternate;
+  will-change: transform;
 }
-.blob-1 { background: var(--blob-1); top: -8%; left: -6%; }
-.blob-2 { background: var(--blob-2); bottom: -12%; right: -8%; animation-duration: 22s; animation-delay: -6s; }
-.blob-3 { background: var(--blob-3); top: 38%; left: 45%; width: clamp(200px, 28vw, 380px); animation-duration: 26s; animation-delay: -12s; }
+.blob-1 { --c: var(--blob-1); top: -22%; left: -18%; }
+.blob-2 { --c: var(--blob-2); bottom: -28%; right: -20%; animation-duration: 22s; animation-delay: -6s; }
+.blob-3 { --c: var(--blob-3); top: 28%; left: 38%; width: clamp(320px, 44vw, 600px); animation-duration: 26s; animation-delay: -12s; }
 
 @keyframes drift {
   from { transform: translate3d(0, 0, 0) scale(1); }
@@ -225,13 +231,15 @@ html {
 .cursor-glow.is-on { opacity: 1; }
 
 /* ---------- shared bits ---------- */
+/* small labels above titles: same italic as the footer banner */
 .eyebrow {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-family: var(--font-banner);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.4rem);
+  line-height: 1.3;
   color: var(--clay);
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .section {
@@ -243,8 +251,8 @@ html {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.5rem);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
   margin-bottom: 1.25rem;
 }
 
@@ -344,8 +352,8 @@ html {
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--nav-bg);
-  -webkit-backdrop-filter: blur(16px) saturate(1.3);
-  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  backdrop-filter: blur(12px) saturate(1.3);
   pointer-events: auto;
   transition: box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
 }
@@ -353,8 +361,8 @@ html {
 
 .brand {
   font-family: var(--font-display);
-  font-size: 1.55rem;
-  font-weight: 700;
+  font-size: 1.6rem;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 .brand span { color: var(--clay); }
@@ -426,16 +434,15 @@ html {
 .hero-title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(2.6rem, 1.2rem + 5.6vw, 5.6rem);
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-  max-width: 14ch;
+  font-size: clamp(2.7rem, 1.2rem + 5.8vw, 5.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  max-width: 15ch;
   margin-bottom: 1.5rem;
   text-wrap: balance;
 }
 .hero-title em {
-  font-style: italic;
-  font-weight: 500;
+  font-style: normal;
   color: var(--accent);
 }
 
@@ -460,12 +467,12 @@ html {
 }
 .stack-label {
   text-align: center;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-family: var(--font-banner);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.05rem;
   color: var(--muted);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.1rem;
 }
 .stack-viewport {
   overflow: hidden;
@@ -517,26 +524,39 @@ html {
 .highlights {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin: 2rem 0 2.25rem;
+  gap: 1rem;
+  margin: 2rem 0 2.5rem;
 }
+/* outlined boxes with a solid offset shadow, each in its own colour
+   (echoes the tilted block behind the portrait) */
 .highlights li {
+  --hl: var(--accent);
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
   padding: 1rem 1.1rem;
-  border-radius: 1.1rem;
-  border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, var(--text) 75%, transparent);
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--hl);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.highlights li:nth-child(2) { --hl: var(--clay); }
+.highlights li:nth-child(3) { --hl: var(--sage); }
+@media (hover: hover) {
+  .highlights li:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--hl);
+  }
 }
 .highlights i {
   display: grid;
   place-items: center;
   width: 2.3rem;
   height: 2.3rem;
-  border-radius: 0.75rem;
-  background: var(--surface-2);
-  color: var(--accent);
+  border-radius: 0.7rem;
+  background: color-mix(in srgb, var(--hl) 15%, transparent);
+  color: var(--hl);
   font-size: 1.15rem;
 }
 .highlights strong {
@@ -604,8 +624,8 @@ html {
   background: var(--clay);
   color: #fbf4ea;
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.98rem;
+  font-weight: 500;
+  font-size: 1rem;
   white-space: nowrap;
   box-shadow: var(--shadow-sm);
 }
@@ -641,9 +661,10 @@ html {
   position: absolute;
   inset: 0;
   z-index: -1;
-  opacity: 0.22;
+  opacity: 0.12;
   mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background: url("img/grain.png") repeat;
+  background-size: 128px;
 }
 .card::after {
   /* soft light behind the phone */
@@ -668,28 +689,6 @@ html {
   align-self: center;
   padding: var(--pad);
   padding-right: calc(var(--pad) * 0.5);
-}
-
-.card-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(251, 244, 234, 0.72);
-  margin-bottom: 1rem;
-}
-.card-meta span {
-  display: inline-grid;
-  place-items: center;
-  min-width: 2.2rem;
-  height: 1.6rem;
-  padding-inline: 0.5rem;
-  border-radius: 999px;
-  border: 1px solid rgba(251, 244, 234, 0.35);
-  letter-spacing: 0.05em;
 }
 
 .card-title {
@@ -734,7 +733,7 @@ html {
   justify-content: center;
 }
 .card-media img {
-  width: min(100%, 31rem);
+  width: min(100%, var(--media-size, 31rem));
   transform: translateY(6px);
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
   filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.25));
@@ -748,6 +747,17 @@ html {
   position: sticky;
   top: var(--stick-top, calc(var(--nav-h) + 2.5rem + var(--i) * 1.25rem));
   transform-origin: top center;
+  will-change: transform;
+}
+.card-shade {
+  /* index.js fades this in as the next card covers this one */
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
 }
 
 /* ---------- contact ---------- */
@@ -801,7 +811,7 @@ html {
 }
 .field span {
   font-size: 0.88rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--muted);
 }
 .field input,
@@ -865,7 +875,7 @@ html {
   display: inline-flex;
   align-items: center;
   white-space: nowrap;
-  font-family: var(--font-display);
+  font-family: var(--font-banner);
   font-style: italic;
   font-weight: 500;
   font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem);
@@ -1002,17 +1012,30 @@ html {
 /* phones (portrait) and narrow tablets */
 @media (max-width: 760px) {
   .card {
+    --pad: 1.5rem;
     grid-template-columns: 1fr;
     min-height: 0;
+    border-radius: 1.6rem;
   }
   .card-body {
     padding: var(--pad) var(--pad) 0;
   }
+  .card-title {
+    font-size: clamp(1.6rem, 1.2rem + 2vw, 2.1rem);
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .card-text {
+    font-size: 0.97rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+  .card-link { padding: 0.7rem 1.2rem; }
   .card-media {
     padding-inline: var(--pad);
-    margin-top: 1rem;
+    margin-top: 0.5rem;
   }
-  .card-media img { width: min(100%, 18rem); }
+  .card-media img { width: min(100%, var(--media-size, 18rem)); }
   .card::after { right: 50%; transform: translateX(50%); width: 90%; bottom: -30%; }
 
   .highlights { grid-template-columns: 1fr; }
@@ -1049,6 +1072,11 @@ html {
 /* large screens */
 @media (min-width: 1600px) {
   .container { width: min(1240px, 100% - 2 * var(--gutter)); }
+}
+
+/* mouse devices: lift the screenshot on its own layer, so hovering doesn't redraw the card */
+@media (hover: hover) {
+  .card-media img { will-change: transform; }
 }
 
 /* devices without a mouse: no hover-only effects */

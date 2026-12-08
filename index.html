@@ -12,16 +12,20 @@
   <link rel="icon" href="avatar.png">
 
   <script>
-    // Apply the saved theme before the page paints, so it never flashes the wrong colours.
     document.documentElement.classList.add("js");
     try {
       if (localStorage.getItem("theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");
     } catch (e) {}
   </script>
 
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Playfair+Display:ital,wght@0,500..800;1,500..800&display=swap" rel="stylesheet">
+  <!-- Clash Display (headings) and Satoshi (text); Playfair Display only for the footer banner -->
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -198,7 +202,6 @@
         <div class="cards">
           <article class="card card--olive" style="--i: 0">
             <div class="card-body">
-              <p class="card-meta"><span>01</span> AI research</p>
               <h3 class="card-title">Depression Detection</h3>
               <p class="card-text">
                 A research project with Rawan Alzaid that asks whether a model can tell depression from a recorded clinical
@@ -216,7 +219,6 @@
 
           <article class="card card--clay" style="--i: 1">
             <div class="card-body">
-              <p class="card-meta"><span>02</span> Cultural platform</p>
               <h3 class="card-title">Thara</h3>
               <p class="card-text">
                 Thara is a Saudi cultural platform that reimagines heritage as a living, adaptive experience. From one shared
@@ -233,7 +235,6 @@
 
           <article class="card card--sage" style="--i: 2">
             <div class="card-body">
-              <p class="card-meta"><span>03</span> Front-end practice</p>
               <h3 class="card-title">Flowers</h3>
               <p class="card-text">
                 A simple flower shop project built as a practice to enhance my front-end development skills.
@@ -249,7 +250,6 @@
 
           <article class="card card--cocoa" style="--i: 3">
             <div class="card-body">
-              <p class="card-meta"><span>04</span> Front-end practice</p>
               <h3 class="card-title">Morning Bloom</h3>
               <p class="card-text">
                 A simple coffee shop menu project built as a practice to enhance my front-end development skills.
@@ -265,7 +265,6 @@
 
           <article class="card card--ochre" style="--i: 4">
             <div class="card-body">
-              <p class="card-meta"><span>05</span> Browser game</p>
               <h3 class="card-title">Guess The Number</h3>
               <p class="card-text">
                 A simple number guessing game built with HTML, CSS, and JavaScript.

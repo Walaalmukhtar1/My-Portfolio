@@ -85,37 +85,78 @@
   }
 
   /* ---------- stacked project cards ---------- */
-  // Each card sticks a little below the one before it. If a card is taller than the
-  // screen, it sticks only once its bottom is on screen, so nothing gets hidden.
+  // Each card sticks a little lower than the one before it, so the top edge of the
+  // card behind always shows. A card should also fit on screen when it sticks.
   const cards = [...document.querySelectorAll(".card")];
+  const cardList = document.querySelector(".cards");
+  const singleColumn = window.matchMedia("(max-width: 760px)");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let cardHeights = [];
 
-  function setStickyTops() {
+  // the darkening layer for each card
+  const shades = cards.map((card) => {
+    const shade = document.createElement("span");
+    shade.className = "card-shade";
+    shade.setAttribute("aria-hidden", "true");
+    card.appendChild(shade);
+    return shade;
+  });
+
+  // Screen height with the phone's address bar showing. It doesn't change while
+  // scrolling, so cards don't jump when the bar slides away.
+  const probe = document.createElement("div");
+  probe.setAttribute("aria-hidden", "true");
+  probe.style.cssText = "position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none";
+  document.body.appendChild(probe);
+  const screenHeight = () => Math.min(probe.offsetHeight || Infinity, window.innerHeight);
+
+  function layoutCards() {
+    if (!cards.length) return;
+    const vh = screenHeight();
     const navBottom = navbar.getBoundingClientRect().bottom;
-    const step = window.innerWidth < 761 ? 12 : 20;
-    const vh = window.innerHeight;
+    const step = singleColumn.matches ? 12 : 20;   // how much of the card behind shows
+    const minStep = 10;
+    const below = 14;                              // space kept under a stuck card
+    const wanted = cards.map((_, i) => navBottom + 14 + i * step);
+
+    // pick one screenshot size that lets every card fit on screen when it sticks
+    // (phones and short laptop screens get a slightly smaller screenshot)
+    const phone = singleColumn.matches;
+    let size = Infinity;
     cards.forEach((card, i) => {
-      const wanted = navBottom + 16 + i * step;
-      const fits = vh - card.offsetHeight - 16;
-      card.style.setProperty("--stick-top", Math.round(Math.min(wanted, fits)) + "px");
+      const img = card.querySelector(".card-media img");
+      // on phones the text sits above the screenshot; side by side only the screenshot counts
+      const rest = phone && img ? card.offsetHeight - img.offsetHeight : 0;
+      size = Math.min(size, vh - below - wanted[i] - rest);
     });
+    const [smallest, largest] = phone ? [150, 288] : [260, 496];
+    cardList.style.setProperty("--media-size", Math.round(Math.min(largest, Math.max(smallest, size))) + "px");
+
+    cardHeights = cards.map((card) => card.offsetHeight);
+    const tops = cards.map((_, i) => Math.min(wanted[i], vh - below - cardHeights[i]));
+    // keep every card lower than the one before it (cards of the same height used
+    // to land on exactly the same spot and hide each other completely)
+    for (let i = tops.length - 2; i >= 0; i--) tops[i] = Math.min(tops[i], tops[i + 1] - minStep);
+    tops[0] = Math.max(tops[0], navBottom + 8);
+    for (let i = 1; i < tops.length; i++) tops[i] = Math.max(tops[i], tops[i - 1] + minStep);
+
+    cards.forEach((card, i) => card.style.setProperty("--stick-top", Math.round(tops[i]) + "px"));
   }
 
-  // a card shrinks and dims a little as the next one slides over it
+  // a card shrinks and darkens a little as the next one slides over it
   let depthFrame = 0;
   function updateDepth() {
     depthFrame = 0;
+    // read every position first, then write, so the browser lays out once per frame
+    const tops = cards.map((card) => card.getBoundingClientRect().top);   // scaling keeps the top edge in place
     cards.forEach((card, i) => {
-      const next = cards[i + 1];
       let covered = 0;
-      if (next && !reduceMotion.matches) {
-        const top = card.getBoundingClientRect().top;   // the scale keeps the top edge in place
-        const height = card.offsetHeight;               // unscaled height
-        const nextTop = next.getBoundingClientRect().top;
-        covered = Math.min(Math.max((top + height - nextTop) / height, 0), 1);
+      if (i < cards.length - 1 && !reduceMotion.matches) {
+        const height = cardHeights[i] || card.offsetHeight;
+        covered = Math.min(Math.max((tops[i] + height - tops[i + 1]) / height, 0), 1);
       }
-      card.style.transform = covered ? `scale(${1 - 0.06 * covered})` : "";
-      card.style.filter = covered ? `brightness(${1 - 0.3 * covered})` : "";
+      card.style.transform = covered ? `scale(${(1 - 0.06 * covered).toFixed(4)})` : "";
+      shades[i].style.opacity = covered ? (0.3 * covered).toFixed(3) : "";
     });
   }
   function requestDepth() {
@@ -123,7 +164,7 @@
   }
 
   function refreshCards() {
-    setStickyTops();
+    layoutCards();
     updateDepth();
   }
   refreshCards();
