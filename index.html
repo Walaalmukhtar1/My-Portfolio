@@ -1,300 +1,360 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wala Almukhtar</title>
-    <link rel="icon" href="avatar.png">
-    <link rel="stylesheet" href="style.css">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link
-    href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
-    rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Lateef:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Betania+Patmos&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Wala Almukhtar · AI Student &amp; Frontend Developer</title>
+  <meta name="description" content="Portfolio of Wala Almukhtar, an AI student by day and frontend creator by night, building digital experiences that are as smart as they are beautiful.">
+  <meta name="theme-color" content="#F4EDE2">
+  <meta property="og:title" content="Wala Almukhtar · AI Student &amp; Frontend Developer">
+  <meta property="og:description" content="AI student by day, frontend creator by night. Projects, about me and contact.">
+  <meta property="og:image" content="img/avatar.webp">
+  <link rel="icon" href="avatar.png">
+
+  <script>
+    // Apply the saved theme before the page paints, so it never flashes the wrong colours.
+    document.documentElement.classList.add("js");
+    try {
+      if (localStorage.getItem("theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Playfair+Display:ital,wght@0,500..800;1,500..800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-
-
-  <button id="topBtn">↑</button>
-
-  <div class="cursor-glow"></div>      
-  <header>
-  <nav class="navbar">
-      <div class="menu-icon" id="menu-icon">
-          <i class="ri-menu-line"></i>
-      </div>
-
-      <div class="nav" id="nav-links">
-          <a href="#Home">Home</a> 
-          <a href="#about-section">About</a>
-          <a href="#project-section">Projects</a> 
-          <a href="https://github.com/Walaalmukhtar1">Github</a>
-      </div>
-
-      <button id="theme-toggle" class="theme-btn">
-          <i class="ri-moon-clear-fill" id="theme-icon"></i>
-      </button> 
-  </nav>
-</header>
-
-  <section id="Home" class="hero-section">
-
-      <div class="hero-container">
-          <div class="status">
-              <div class="circle"></div>
-              <p class="status-text"> Available for opportunities</p>
-          </div>
-          <div class="blob-container">
-            <div class="blob"></div>
-            <div class="blob"></div>
-          </div>
-          <h1 class="hero-main-text">
-              Welcome to my digital humble abode
-          </h1>
-          <p class="hero-text">
-              AI student by day, frontend creator by night. Building digital experiences that are as smart as they are beautiful.
-          </p>
-      </div>
-
-      <div class="buttons">
-          <a href="#contact-form" class="contact">Let's talk!</a>
-          <a href="https://www.linkedin.com/in/wala-almukhtar-57a170219" class="linkedin">
-            Linkedin Profile
-          </a>    
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
   </div>
-  <div class="stack">
+  <div class="cursor-glow" aria-hidden="true"></div>
 
-      <div class="stack-group scroll">
-        <img src="My stack/c-plus-plus.png" alt="C++">
-        <img src="My stack/CSS.png" alt="CSS">
-        <img src="My stack/Figma.png" alt="Figma">
-        <img src="My stack/git.png" alt="Git">
-        <img src="My stack/github-icon.png" alt="Github">
-        <img src="My stack/HTML.png" alt="HTML">
-        <img src="My stack/python.png" alt="Python">
-        <img src="My stack/java.png" alt="Java">
-        <img src="My stack/javascript.png" alt="JavaScript">
-        <img src="My stack/linux.png" alt="Linux">
-        <img src="My stack/matplotlib.png" alt="Matplotlib">
-        <img src="My stack/MySql.png" alt="MySQL">
-        <img src="My stack/numpy2.png" alt="Numpy">
-        <img src="My stack/sql.png" alt="SQL">
-        <img src="My stack/tailwind_css.png" alt="TailwindCSS">
-        <img src="My stack/vs.png" alt="Visual Studio Code">
-  
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main">
+      <a href="#home" class="brand" aria-label="Wala Almukhtar, back to top">Wala<span>.</span></a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a href="https://github.com/Walaalmukhtar1" target="_blank" rel="noopener">GitHub <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
       </div>
 
-      <div class="stack-group scroll">
-        <img src="My stack/c-plus-plus.png" alt="C++">
-        <img src="My stack/CSS.png" alt="CSS">
-        <img src="My stack/Figma.png" alt="Figma">
-        <img src="My stack/git.png" alt="Git">
-        <img src="My stack/github-icon.png" alt="Github">
-        <img src="My stack/HTML.png" alt="HTML">
-        <img src="My stack/python.png" alt="Python">
-        <img src="My stack/java.png" alt="Java">
-        <img src="My stack/javascript.png" alt="JavaScript">
-        <img src="My stack/linux.png" alt="Linux">
-        <img src="My stack/matplotlib.png" alt="Matplotlib">
-        <img src="My stack/MySql.png" alt="MySQL">
-        <img src="My stack/numpy2.png" alt="Numpy">
-        <img src="My stack/sql.png" alt="SQL">
-        <img src="My stack/tailwind_css.png" alt="TailwindCSS">
-        <img src="My stack/vs.png" alt="Visual Studio Code">
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to dark mode">
+          <i class="ri-moon-clear-line" id="theme-icon" aria-hidden="true"></i>
+        </button>
+        <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <i class="ri-menu-3-line" aria-hidden="true"></i>
+        </button>
       </div>
+    </nav>
+  </header>
 
-      <div class="stack-group scroll">
-        <img src="My stack/c-plus-plus.png" alt="C++">
-        <img src="My stack/CSS.png" alt="CSS">
-        <img src="My stack/Figma.png" alt="Figma">
-        <img src="My stack/git.png" alt="Git">
-        <img src="My stack/github-icon.png" alt="Github">
-        <img src="My stack/HTML.png" alt="HTML">
-        <img src="My stack/python.png" alt="Python">
-        <img src="My stack/java.png" alt="Java">
-        <img src="My stack/javascript.png" alt="JavaScript">
-        <img src="My stack/linux.png" alt="Linux">
-        <img src="My stack/matplotlib.png" alt="Matplotlib">
-        <img src="My stack/MySql.png" alt="MySQL">
-        <img src="My stack/numpy2.png" alt="Numpy">
-        <img src="My stack/sql.png" alt="SQL">
-        <img src="My stack/tailwind_css.png" alt="TailwindCSS">
-        <img src="My stack/vs.png" alt="Visual Studio Code">
-      </div>
-    </div>
-  </section>
+  <main id="main">
 
-
-  
-
-  <section id="about-section" class="about-section reveal">
-    <div class="about-container">
-
-      <div class="about-texts">
-        <p class="about-me">ABOUT ME</p>
-        <h1 class="about-title">Know who I am</h1>
-        <p class="about-text">
-          I’m an Artificial Intelligence student by major, problem-solver by mindset, and creator by passion.
-          I enjoy building responsive web experiences and exploring how data and intelligence can enhance digital products. From leading AI events to developing real world projects, I continuously challenge myself to grow technically and personally, with the goal of building impactful, AI powered solutions.
+    <!-- ============ HERO ============ -->
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow reveal">Hi, I'm Wala Almukhtar</p>
+        <h1 class="hero-title reveal">Welcome to my digital <em>humble&nbsp;abode</em></h1>
+        <p class="hero-text reveal">
+          AI student by day, frontend creator by night. Building digital experiences that are as smart as they are beautiful.
         </p>
-
-        <a href="Wala Nasser Almukhtar - AI Student - CV.pdf" download class="cv-btn">
-          Download CV <i class="ri-file-download-line"></i>
-        </a>
+        <div class="hero-buttons reveal">
+          <a href="#contact" class="btn btn-primary">Let's talk! <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/in/wala-almukhtar-57a170219" class="btn btn-ghost" target="_blank" rel="noopener">
+            <i class="ri-linkedin-fill" aria-hidden="true"></i> LinkedIn Profile
+          </a>
+        </div>
       </div>
 
-  <div class="about-image">
-    <img src="avatar.png" alt="Wala Nasser Almukhtar" />
-
-    <div class="overlay">
-      <i class="ri-cursor-fill "></i>
-      <div class="name-box">
-        Wala Almukhtar
+      <div class="stack reveal">
+        <p class="stack-label">Tools I work with</p>
+        <div class="stack-viewport">
+          <div class="stack-track">
+            <ul class="stack-group" aria-label="Tools I work with">
+              <li><img src="img/stack/python.webp" alt="Python" title="Python"></li>
+              <li><img src="img/stack/numpy2.webp" alt="NumPy" title="NumPy"></li>
+              <li><img src="img/stack/matplotlib.webp" alt="Matplotlib" title="Matplotlib"></li>
+              <li><img src="img/stack/c-plus-plus.webp" alt="C++" title="C++"></li>
+              <li><img src="img/stack/java.webp" alt="Java" title="Java"></li>
+              <li><img src="img/stack/sql.webp" alt="SQL" title="SQL"></li>
+              <li><img src="img/stack/MySql.webp" alt="MySQL" title="MySQL"></li>
+              <li><img src="img/stack/HTML.webp" alt="HTML" title="HTML"></li>
+              <li><img src="img/stack/CSS.webp" alt="CSS" title="CSS"></li>
+              <li><img src="img/stack/javascript.webp" alt="JavaScript" title="JavaScript"></li>
+              <li><img src="img/stack/tailwind_css.webp" alt="Tailwind CSS" title="Tailwind CSS"></li>
+              <li><img src="img/stack/Figma.webp" alt="Figma" title="Figma"></li>
+              <li><img src="img/stack/git.webp" alt="Git" title="Git"></li>
+              <li><img src="img/stack/github-icon.webp" alt="GitHub" title="GitHub"></li>
+              <li><img src="img/stack/linux.webp" alt="Linux" title="Linux"></li>
+              <li><img src="img/stack/vs.webp" alt="Visual Studio Code" title="Visual Studio Code"></li>
+            </ul>
+            <!-- copies so the strip loops without a gap -->
+            <ul class="stack-group" aria-hidden="true">
+              <li><img src="img/stack/python.webp" alt=""></li>
+              <li><img src="img/stack/numpy2.webp" alt=""></li>
+              <li><img src="img/stack/matplotlib.webp" alt=""></li>
+              <li><img src="img/stack/c-plus-plus.webp" alt=""></li>
+              <li><img src="img/stack/java.webp" alt=""></li>
+              <li><img src="img/stack/sql.webp" alt=""></li>
+              <li><img src="img/stack/MySql.webp" alt=""></li>
+              <li><img src="img/stack/HTML.webp" alt=""></li>
+              <li><img src="img/stack/CSS.webp" alt=""></li>
+              <li><img src="img/stack/javascript.webp" alt=""></li>
+              <li><img src="img/stack/tailwind_css.webp" alt=""></li>
+              <li><img src="img/stack/Figma.webp" alt=""></li>
+              <li><img src="img/stack/git.webp" alt=""></li>
+              <li><img src="img/stack/github-icon.webp" alt=""></li>
+              <li><img src="img/stack/linux.webp" alt=""></li>
+              <li><img src="img/stack/vs.webp" alt=""></li>
+            </ul>
+            <ul class="stack-group" aria-hidden="true">
+              <li><img src="img/stack/python.webp" alt=""></li>
+              <li><img src="img/stack/numpy2.webp" alt=""></li>
+              <li><img src="img/stack/matplotlib.webp" alt=""></li>
+              <li><img src="img/stack/c-plus-plus.webp" alt=""></li>
+              <li><img src="img/stack/java.webp" alt=""></li>
+              <li><img src="img/stack/sql.webp" alt=""></li>
+              <li><img src="img/stack/MySql.webp" alt=""></li>
+              <li><img src="img/stack/HTML.webp" alt=""></li>
+              <li><img src="img/stack/CSS.webp" alt=""></li>
+              <li><img src="img/stack/javascript.webp" alt=""></li>
+              <li><img src="img/stack/tailwind_css.webp" alt=""></li>
+              <li><img src="img/stack/Figma.webp" alt=""></li>
+              <li><img src="img/stack/git.webp" alt=""></li>
+              <li><img src="img/stack/github-icon.webp" alt=""></li>
+              <li><img src="img/stack/linux.webp" alt=""></li>
+              <li><img src="img/stack/vs.webp" alt=""></li>
+            </ul>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-    </div>
-  </section>
-
-  <section id="project-section" class="work reveal">
-      <div class="titles">
-          <p class="p-title">
-              PROJECT SHOWCASE 
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section about">
+      <div class="container about-grid">
+        <div class="about-text reveal">
+          <p class="eyebrow">About me</p>
+          <h2 class="section-title">Know who I am</h2>
+          <p class="lead">
+            I’m an Artificial Intelligence student by major, problem-solver by mindset, and creator by passion.
+          </p>
+          <p>
+            I enjoy building responsive web experiences and exploring how data and intelligence can enhance digital products.
+            From leading AI events to developing real world projects, I continuously challenge myself to grow technically and
+            personally, with the goal of building impactful, AI powered solutions.
           </p>
 
-          <h1 class="h-title">
-              Recent Creations
-          </h1>
-      </div>
+          <ul class="highlights">
+            <li>
+              <i class="ri-brain-line" aria-hidden="true"></i>
+              <div><strong>Artificial intelligence</strong><span>Data, models and analysis</span></div>
+            </li>
+            <li>
+              <i class="ri-layout-masonry-line" aria-hidden="true"></i>
+              <div><strong>Frontend</strong><span>Responsive web experiences</span></div>
+            </li>
+            <li>
+              <i class="ri-team-line" aria-hidden="true"></i>
+              <div><strong>Leadership</strong><span>Leading AI events</span></div>
+            </li>
+          </ul>
 
-      <div class="cards-container">
-        <div class="card card1">
-          <div class="content-container">
-            <div class="text-content">
-              
-              <h2 class="name">Thara</h2>
-              <hr>
-              <p class="info">
-                Thara is a Saudi cultural platform that reimagines heritage as a living, adaptive experience. From one shared cultural ground, different users experience heritage in different ways.
-              </p>
-              <a class="visit" href="https://github.com/Walaalmukhtar1/Thara">Visit The Repository <i class="ri-arrow-right-up-line"></i></a>
-            </div>
-              <img class="card-img" src="Projects/Thara-project.png" alt="Thara-project">
-            </div>
+          <a href="Wala Nasser Almukhtar - AI Student - CV.pdf" download class="btn btn-primary">
+            Download CV <i class="ri-download-2-line" aria-hidden="true"></i>
+          </a>
         </div>
 
-        <div class="card card2">
-          <div class="content-container">
-            <div class="text-content">
-              <h2 class="name">FLOWERS</h2>
-              <hr>
-              <p class="info">
+        <figure class="about-photo reveal">
+          <div class="photo-frame">
+            <img src="img/avatar.webp" alt="Illustrated portrait of Wala Almukhtar" width="800" height="800" loading="lazy">
+          </div>
+          <figcaption class="name-tag">
+            <i class="ri-cursor-fill" aria-hidden="true"></i>
+            <span>Wala Almukhtar</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section projects">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Project showcase</p>
+          <h2 class="section-title">Recent creations</h2>
+        </header>
+
+        <div class="cards">
+          <article class="card card--olive" style="--i: 0">
+            <div class="card-body">
+              <p class="card-meta"><span>01</span> AI research</p>
+              <h3 class="card-title">Depression Detection</h3>
+              <p class="card-text">
+                A research project with Rawan Alzaid that asks whether a model can tell depression from a recorded clinical
+                interview. It compares what is said, how it sounds and how the face moves across 275 interviews, and presents
+                the findings on its own website.
+              </p>
+              <a class="card-link" href="https://walaalmukhtar1.github.io/Multimodal-Depression-Detection-Using-Video-Speech-and-Text/" target="_blank" rel="noopener">
+                Visit the website <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+              </a>
+            </div>
+            <div class="card-media">
+              <img src="img/projects/DepressionDetection-project.webp" alt="The Depression Detection website on a phone" width="1100" height="1100" loading="lazy">
+            </div>
+          </article>
+
+          <article class="card card--clay" style="--i: 1">
+            <div class="card-body">
+              <p class="card-meta"><span>02</span> Cultural platform</p>
+              <h3 class="card-title">Thara</h3>
+              <p class="card-text">
+                Thara is a Saudi cultural platform that reimagines heritage as a living, adaptive experience. From one shared
+                cultural ground, different users experience heritage in different ways.
+              </p>
+              <a class="card-link" href="https://github.com/Walaalmukhtar1/Thara" target="_blank" rel="noopener">
+                Visit the repository <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+              </a>
+            </div>
+            <div class="card-media">
+              <img src="img/projects/Thara-project.webp" alt="The Thara platform on a phone" width="1100" height="1100" loading="lazy">
+            </div>
+          </article>
+
+          <article class="card card--sage" style="--i: 2">
+            <div class="card-body">
+              <p class="card-meta"><span>03</span> Front-end practice</p>
+              <h3 class="card-title">Flowers</h3>
+              <p class="card-text">
                 A simple flower shop project built as a practice to enhance my front-end development skills.
               </p>
-              <a class="visit" href="https://walaalmukhtar1.github.io/Flowers-Shop-Website/">Visit The Website <i class="ri-arrow-right-up-line"></i></a>
+              <a class="card-link" href="https://walaalmukhtar1.github.io/Flowers-Shop-Website/" target="_blank" rel="noopener">
+                Visit the website <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+              </a>
             </div>
-              <img class="card-img" src="Projects/Flowers-project.png" alt="Flowers-project">
+            <div class="card-media">
+              <img src="img/projects/Flowers-project.webp" alt="The Flowers shop website on a phone" width="1100" height="1100" loading="lazy">
             </div>
-        </div>
-        <div class="card card3">
-          <div class="content-container">
-            <div class="text-content">
-              <h2 class="name">Morning Bloom</h2>
-              <hr>
-              <p class="info">
-              A simple coffee shop menu project built as a practice to enhance my front-end development skills.
+          </article>
+
+          <article class="card card--cocoa" style="--i: 3">
+            <div class="card-body">
+              <p class="card-meta"><span>04</span> Front-end practice</p>
+              <h3 class="card-title">Morning Bloom</h3>
+              <p class="card-text">
+                A simple coffee shop menu project built as a practice to enhance my front-end development skills.
               </p>
-              <a class="visit" href="https://walaalmukhtar1.github.io/Morning-Bloom-Menu/">Visit The Website <i class="ri-arrow-right-up-line"></i></a>
+              <a class="card-link" href="https://walaalmukhtar1.github.io/Morning-Bloom-Menu/" target="_blank" rel="noopener">
+                Visit the website <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+              </a>
             </div>
-              <img class="card-img" src="Projects/MorningBloom-project.png" alt="Flowers-project">
+            <div class="card-media">
+              <img src="img/projects/MorningBloom-project.webp" alt="The Morning Bloom coffee menu on a phone" width="1100" height="1100" loading="lazy">
             </div>
-        </div>
+          </article>
 
-        <div class="card card4">
-          <div class="content-container">
-            <div class="text-content">
-              <h2 class="name">Guess The Number</h2>
-              <hr>
-              <p class="info">
-                A simple number guessing game built with HTML, CSS, and JavaScript. <br>
-                Try to guess the secret number in the fewest attempts possible!.
+          <article class="card card--ochre" style="--i: 4">
+            <div class="card-body">
+              <p class="card-meta"><span>05</span> Browser game</p>
+              <h3 class="card-title">Guess The Number</h3>
+              <p class="card-text">
+                A simple number guessing game built with HTML, CSS, and JavaScript.
+                Try to guess the secret number in the fewest attempts possible!
               </p>
-              <a class="visit" href="https://walaalmukhtar1.github.io/Guess-the-number/">Visit The Website <i class="ri-arrow-right-up-line"></i></a>
+              <a class="card-link" href="https://walaalmukhtar1.github.io/Guess-the-number/" target="_blank" rel="noopener">
+                Visit the website <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+              </a>
             </div>
-              <img class="card-img" src="Projects/GuessGame-project.png" alt="Guess The Number Project">
+            <div class="card-media">
+              <img src="img/projects/GuessGame-project.webp" alt="The Guess The Number game on a phone" width="1100" height="1100" loading="lazy">
             </div>
+          </article>
         </div>
       </div>
+    </section>
 
-  </section>
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section contact">
+      <div class="container contact-grid">
+        <div class="contact-intro reveal">
+          <p class="eyebrow">Get in touch</p>
+          <h2 class="section-title">Contact me</h2>
+          <p class="lead">Have a project in mind, a question, or just want to say hi? Leave me a message.</p>
+          <ul class="contact-links">
+            <li>
+              <a href="https://www.linkedin.com/in/wala-almukhtar-57a170219" target="_blank" rel="noopener">
+                <i class="ri-linkedin-box-line" aria-hidden="true"></i> LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/Walaalmukhtar1" target="_blank" rel="noopener">
+                <i class="ri-github-line" aria-hidden="true"></i> GitHub
+              </a>
+            </li>
+          </ul>
+        </div>
 
-
-
-
-<form id="contact-form">
-    <div class="titles">
-    <p class="p-title">
-      GET IN TOUCH
-    </p>
-
-    <h1 class="h-title">
-      Contact Me
-    </h1>
-  </div>
-  <input type="text" name="user_name" placeholder="Your Name" required>
-  <input type="email" name="user_email" placeholder="Your Email" required>
-  <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
-  <button id="submit" type="submit">Send Message</button>
-  </form>
-      <div class="marquee">
-    <div class="marquee-track">
-
-      <div class="group">
-        <span>Creativity</span>
-        <span>Innovation</span>
-        <span>Growth</span>
-        <span>Problem Solving</span>
-        <span>Leadership</span>
+        <form id="contact-form" class="contact-form reveal">
+          <div class="field-row">
+            <label class="field">
+              <span>Your name</span>
+              <input type="text" name="user_name" autocomplete="name" required>
+            </label>
+            <label class="field">
+              <span>Your email</span>
+              <input type="email" name="user_email" autocomplete="email" required>
+            </label>
+          </div>
+          <label class="field">
+            <span>Your message</span>
+            <textarea name="message" rows="5" required></textarea>
+          </label>
+          <button id="submit" type="submit" class="btn btn-primary">
+            Send Message <i class="ri-send-plane-line" aria-hidden="true"></i>
+          </button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
+    </section>
+  </main>
 
-      <div class="group">
-        <span>Creativity</span>
-        <span>Innovation</span>
-        <span>Growth</span>
-        <span>Problem Solving</span>
-        <span>Leadership</span>
+  <footer class="site-footer">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Creativity</span><span>Innovation</span><span>Growth</span><span>Problem Solving</span><span>Leadership</span>
+          <span>Creativity</span><span>Innovation</span><span>Growth</span><span>Problem Solving</span><span>Leadership</span>
+        </div>
+        <div class="marquee-group">
+          <span>Creativity</span><span>Innovation</span><span>Growth</span><span>Problem Solving</span><span>Leadership</span>
+          <span>Creativity</span><span>Innovation</span><span>Growth</span><span>Problem Solving</span><span>Leadership</span>
+        </div>
       </div>
-
-      <div class="group">
-        <span>Creativity</span>
-        <span>Innovation</span>
-        <span>Growth</span>
-        <span>Problem Solving</span>
-        <span>Leadership</span>
-      </div>
-
-      <div class="group">
-        <span>Creativity</span>
-        <span>Innovation</span>
-        <span>Growth</span>
-        <span>Problem Solving</span>
-        <span>Leadership</span>
-      </div>
-
     </div>
-  </div>
-</footer>
+    <div class="container footer-row">
+      <p>© <span id="year">2026</span> Wala Almukhtar</p>
+      <div class="footer-links">
+        <a href="https://github.com/Walaalmukhtar1" target="_blank" rel="noopener" aria-label="GitHub"><i class="ri-github-fill" aria-hidden="true"></i></a>
+        <a href="https://www.linkedin.com/in/wala-almukhtar-57a170219" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ri-linkedin-fill" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </footer>
 
+  <button id="topBtn" class="to-top" type="button" aria-label="Back to top">
+    <i class="ri-arrow-up-line" aria-hidden="true"></i>
+  </button>
 
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script src="script.js"></script>
-  <script src="index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+  <script src="index.js" defer></script>
 </body>
 </html>

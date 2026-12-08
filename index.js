@@ -1,172 +1,193 @@
-const reveals = document.querySelectorAll(".reveal");
+(() => {
+  const root = document.documentElement;
 
-window.addEventListener("scroll", () => {
-  reveals.forEach(el => {
-    const top = el.getBoundingClientRect().top;
-    const windowHeight = window.innerHeight;
+  /* ---------- light / dark theme ---------- */
+  const themeBtn = document.getElementById("theme-toggle");
+  const themeIcon = document.getElementById("theme-icon");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
 
-    if(top < windowHeight - 100){
-      el.classList.add("active");
-    }
+  function applyTheme(theme) {
+    const dark = theme === "dark";
+    if (dark) root.setAttribute("data-theme", "dark");
+    else root.removeAttribute("data-theme");
+    themeIcon.className = dark ? "ri-sun-line" : "ri-moon-clear-line";
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    if (themeMeta) themeMeta.setAttribute("content", dark ? "#15120e" : "#f4ede2");
+  }
+
+  applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+
+  themeBtn.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("theme", next); } catch (e) { /* private mode */ }
   });
-});
 
-const topBtn = document.getElementById("topBtn");
+  /* ---------- mobile menu ---------- */
+  const menuBtn = document.getElementById("menu-toggle");
+  const navLinks = document.getElementById("nav-links");
 
-window.onscroll = () => {
-  if(window.scrollY > 300){
-    topBtn.style.display="block";
-  }else{
-    topBtn.style.display="none";
+  function setMenu(open) {
+    navLinks.classList.toggle("is-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menuBtn.querySelector("i").className = open ? "ri-close-line" : "ri-menu-3-line";
   }
-};
 
-topBtn.onclick = () => {
-  window.scrollTo({top:0,behavior:"smooth"});
-};
+  menuBtn.addEventListener("click", () => setMenu(!navLinks.classList.contains("is-open")));
+  navLinks.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("click", (e) => { if (!e.target.closest(".navbar")) setMenu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  window.matchMedia("(min-width: 861px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 
-const glow = document.querySelector(".cursor-glow");
-
-document.addEventListener("mousemove",(e)=>{
-  glow.style.left = e.clientX + "px";
-  glow.style.top = e.clientY + "px";
-});
-
-window.onload = function() {
-
-    emailjs.init({
-        publicKey: "1d2hq7b4YReTVqJQx",
-    });
-
-    const form = document.getElementById('contact-form');
-    const button = document.getElementById('submit');
-
-    form.addEventListener('submit', function(event) {
-        event.preventDefault();
-
-        button.textContent = "Sending...";
-
-        emailjs.sendForm('service_fb79ps3', 'template_78j059g', this)
-        .then(() => {
-            button.textContent = "Sent";
-            form.reset(); 
-            setTimeout(() => button.textContent = "Send Message", 3000);
-        }, (error) => {
-            button.textContent = "Try Again";
-            console.error(error);
-        });
-    });
-}
-
-const lines = [
-"> Booting Wala Portfolio...",
-"> Loading projects...", 
-"> Initializing creativity...",
-"> Ready."
-];
-
-let lineIndex = 0;
-let charIndex = 0;
-
-const typingElement = document.getElementById("typing");
-
-function typeLine(){
-    if(lineIndex < lines.length){
-        if(charIndex < lines[lineIndex].length){
-            typingElement.innerHTML += lines[lineIndex].charAt(charIndex);
-            charIndex++;
-            
-            setTimeout(typeLine, 25);
-            
-        }else{
-            typingElement.innerHTML += "<br>";
-            lineIndex++;
-            charIndex = 0;
-            
-            setTimeout(typeLine, 250); 
-            
-        }
-    }else{
-        setTimeout(()=>{
-            const loader = document.getElementById("loader");
-            loader.style.opacity = "0";
-            
-            setTimeout(()=>{
-                loader.style.display="none";
-            }, 400);
-            
-        }, 500);
-    }
-}
-
-window.onload = typeLine;
-
-
-const themeToggle = document.getElementById('theme-toggle');
-const themeIcon = document.getElementById('theme-icon');
-
-function updateIcon() {
-    const isDark = document.body.getAttribute('data-theme') === 'dark';
-    
-    if (isDark) {
-        themeIcon.className = 'ri-sun-fill'; 
-    } else {
-        themeIcon.className = 'ri-moon-clear-fill';
-    }
-}
-
-const savedTheme = localStorage.getItem('theme');
-if (savedTheme) {
-    document.body.setAttribute('data-theme', savedTheme);
-    updateIcon(); 
-}
-
-themeToggle.addEventListener('click', () => {
-    let theme = document.body.getAttribute('data-theme');
-    
-    if (theme === 'dark') {
-        document.body.removeAttribute('data-theme');
-        localStorage.setItem('theme', 'light');
-    } else {
-        document.body.setAttribute('data-theme', 'dark');
-        localStorage.setItem('theme', 'dark');
-    }
-    
-    updateIcon();
-    
-});
-
-window.addEventListener("scroll", function(){
-
+  /* ---------- navbar shadow and back-to-top button ---------- */
   const navbar = document.querySelector(".navbar");
+  const topBtn = document.getElementById("topBtn");
 
-  if(window.scrollY > 50){
-    navbar.classList.add("scrolled");
-  }else{
-    navbar.classList.remove("scrolled");
+  function onScroll() {
+    const y = window.scrollY;
+    navbar.classList.toggle("is-scrolled", y > 20);
+    topBtn.classList.toggle("is-visible", y > 600);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  /* ---------- reveal sections as they come into view ---------- */
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach((el) => revealObserver.observe(el));
+
+    /* highlight the menu link of the section on screen */
+    const sectionLinks = [...navLinks.querySelectorAll('a[href^="#"]')];
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        sectionLinks.forEach((link) => {
+          link.classList.toggle("is-active", link.getAttribute("href") === "#" + entry.target.id);
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sectionLinks
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean)
+      .forEach((section) => spy.observe(section));
+  } else {
+    reveals.forEach((el) => el.classList.add("is-visible"));
   }
 
-});
+  /* ---------- stacked project cards ---------- */
+  // Each card sticks a little below the one before it. If a card is taller than the
+  // screen, it sticks only once its bottom is on screen, so nothing gets hidden.
+  const cards = [...document.querySelectorAll(".card")];
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-const menuIcon = document.getElementById('menu-icon');
-const navLinks = document.getElementById('nav-links');
-
-// عند الضغط على الأيقونة يضيف أو يحذف كلاس active
-menuIcon.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    
-    // اختياري: تغيير شكل الأيقونة من منيو إلى X عند الفتح
-    const icon = menuIcon.querySelector('i');
-    icon.classList.toggle('ri-menu-3-line');
-    icon.classList.toggle('ri-close-line');
-});
-
-// إغلاق المنيو تلقائياً عند الضغط على أي رابط (لتحسين تجربة المستخدم)
-document.querySelectorAll('.nav a').forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        const icon = menuIcon.querySelector('i');
-        icon.classList.add('ri-menu-3-line');
-        icon.classList.remove('ri-close-line');
+  function setStickyTops() {
+    const navBottom = navbar.getBoundingClientRect().bottom;
+    const step = window.innerWidth < 761 ? 12 : 20;
+    const vh = window.innerHeight;
+    cards.forEach((card, i) => {
+      const wanted = navBottom + 16 + i * step;
+      const fits = vh - card.offsetHeight - 16;
+      card.style.setProperty("--stick-top", Math.round(Math.min(wanted, fits)) + "px");
     });
-});
+  }
+
+  // a card shrinks and dims a little as the next one slides over it
+  let depthFrame = 0;
+  function updateDepth() {
+    depthFrame = 0;
+    cards.forEach((card, i) => {
+      const next = cards[i + 1];
+      let covered = 0;
+      if (next && !reduceMotion.matches) {
+        const top = card.getBoundingClientRect().top;   // the scale keeps the top edge in place
+        const height = card.offsetHeight;               // unscaled height
+        const nextTop = next.getBoundingClientRect().top;
+        covered = Math.min(Math.max((top + height - nextTop) / height, 0), 1);
+      }
+      card.style.transform = covered ? `scale(${1 - 0.06 * covered})` : "";
+      card.style.filter = covered ? `brightness(${1 - 0.3 * covered})` : "";
+    });
+  }
+  function requestDepth() {
+    if (!depthFrame) depthFrame = requestAnimationFrame(updateDepth);
+  }
+
+  function refreshCards() {
+    setStickyTops();
+    updateDepth();
+  }
+  refreshCards();
+  window.addEventListener("resize", refreshCards);
+  window.addEventListener("load", refreshCards);
+  if (document.fonts) document.fonts.ready.then(refreshCards);
+  window.addEventListener("scroll", requestDepth, { passive: true });
+
+  /* ---------- soft glow that follows the mouse (mouse only) ---------- */
+  const glow = document.querySelector(".cursor-glow");
+  if (glow && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let x = 0, y = 0, frame = 0;
+    document.addEventListener("pointermove", (e) => {
+      x = e.clientX;
+      y = e.clientY;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        glow.style.transform = `translate3d(${x - 160}px, ${y - 160}px, 0)`;
+        glow.classList.add("is-on");
+        frame = 0;
+      });
+    }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", () => glow.classList.remove("is-on"));
+  }
+
+  /* ---------- footer year ---------- */
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  /* ---------- contact form (EmailJS) ---------- */
+  const form = document.getElementById("contact-form");
+  const submitBtn = document.getElementById("submit");
+  const status = document.getElementById("form-status");
+  const submitLabel = submitBtn.innerHTML;
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (!window.emailjs) {
+      status.dataset.state = "error";
+      status.textContent = "The form could not load. Please reach me on LinkedIn instead.";
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+    status.textContent = "";
+    delete status.dataset.state;
+
+    emailjs.init({ publicKey: "1d2hq7b4YReTVqJQx" });
+    emailjs.sendForm("service_fb79ps3", "template_78j059g", form)
+      .then(() => {
+        form.reset();
+        status.dataset.state = "ok";
+        status.textContent = "Thank you! Your message has been sent.";
+      })
+      .catch((error) => {
+        console.error(error);
+        status.dataset.state = "error";
+        status.textContent = "Something went wrong. Please try again.";
+      })
+      .finally(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = submitLabel;
+      });
+  });
+})();
